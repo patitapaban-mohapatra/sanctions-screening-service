@@ -1,19 +1,30 @@
 package com.azentio.screening.service;
 
+import com.azentio.screening.config.ScreeningProperties;
 import org.springframework.stereotype.Component;
 
 import java.util.*;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 @Component
 public class NameMatcher {
-    private static final Set<String> SUFFIXES = Set.of("LTD", "LLP", "PVT", "INC", "GMBH", "PLC");
+    private final Set<String> suffixes;
+
+    public NameMatcher(ScreeningProperties properties) {
+        this.suffixes = properties.getSuffixes()
+                .stream()
+                .filter(Objects::nonNull)
+                .map(s -> s.toUpperCase(Locale.ROOT).trim())
+                .filter(s -> !s.isEmpty())
+                .collect(Collectors.toSet());
+    }
 
     public String normalise(String raw) {
         if (raw == null) return "";
         String s = raw.toUpperCase(Locale.ROOT).trim().replaceAll("[.,\\-'`]", " ").replaceAll("\\s+", " ").trim();
         List<String> tokens = new ArrayList<>(Arrays.asList(s.split(" ")));
-        while (!tokens.isEmpty() && SUFFIXES.contains(tokens.get(tokens.size() - 1))) tokens.remove(tokens.size() - 1);
+        while (!tokens.isEmpty() && suffixes.contains(tokens.get(tokens.size() - 1))) tokens.remove(tokens.size() - 1);
         return String.join(" ", tokens).replaceAll("\\s+", " ").trim();
     }
 

@@ -2,10 +2,14 @@ package com.azentio.screening.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @ConfigurationProperties(prefix = "screening")
 public class ScreeningProperties {
     private Thresholds thresholds = new Thresholds();
     private Explainer explainer = new Explainer();
+    private List<String> suffixes = new ArrayList<>(List.of("LTD", "LLP", "PVT", "INC", "GMBH", "PLC"));
 
     public Thresholds getThresholds() {
         return thresholds;
@@ -21,6 +25,14 @@ public class ScreeningProperties {
 
     public void setExplainer(Explainer v) {
         explainer = v;
+    }
+
+    public List<String> getSuffixes() {
+        return suffixes;
+    }
+
+    public void setSuffixes(List<String> suffixes) {
+        this.suffixes = suffixes;
     }
 
     public static class Thresholds {
