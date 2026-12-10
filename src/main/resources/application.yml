@@ -1,0 +1,8 @@
+server:
+  port: 8080
+screening:
+  thresholds:
+    block: 0.90
+    review: 0.70
+  explainer:
+    enabled: false

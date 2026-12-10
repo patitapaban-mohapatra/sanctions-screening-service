@@ -1,0 +1,40 @@
+
+# Maven build output
+target/
+.mvn/timing.properties
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# macOS files
+.DS_Store
+.AppleDouble
+.LSOverride
+__MACOSX/
+
+# Logs
+*.log
+logs/
+
+# Java compiled files
+*.class
+
+# Temporary files
+*.tmp
+*.swp
+*.bak
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+application-local.yml
+application-local.yaml
+
+# OS/editor backups
+*~
