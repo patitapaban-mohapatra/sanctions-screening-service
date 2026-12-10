@@ -11,8 +11,8 @@ review, or escalated as an alert.
 - Dependencies must already be present in the local Maven cache for an offline build.
 
 ```bash
-mvn -q verify
-mvn spring-boot:run
+./mvnw clean verify
+./mvnw spring-boot:run
 ```
 
 ## API
@@ -39,13 +39,13 @@ Returns in-memory audit entries, optionally filtered by payment ID.
 
 1. Uppercase using `Locale.ROOT`.
 2. Trim leading/trailing whitespace and collapse internal whitespace.
-3. Replace `.`, `,`, `-`, apostrophe and backtick punctuation with spaces.
-4. Remove trailing legal suffix tokens from the configurable-in-code set: `LTD`, `LLP`, `PVT`, `INC`, `GMBH`, `PLC`.
+3. Replace ., ,, -, and apostrophe punctuation with spaces.
+4. Remove trailing legal suffix tokens from the configurable-in-code set
 5. Calculate normalised Levenshtein similarity: `1 - editDistance / max(normalisedNameLengths)`, rounded to two decimal places. Exact equality scores 1.00.
 6. Apply configurable thresholds: score `>= screening.thresholds.block` is `BLOCK`; otherwise score `>= screening.thresholds.review` is `REVIEW`; lower scores are `CLEAR`.
 7. For equal best scores, select the lexicographically smallest `entryId` using Java string ordering. For `CLEAR`, matched entry fields are null.
 
-Thresholds live in `src/main/resources/application.yml` and can be overridden with Spring test properties. The default explainer is disabled. When enabled, the deterministic `FakeMatchExplainer` only adds a human-readable explanation; it does not affect the decision or score.
+Thresholds live in `src/main/resources/application.yml` and can be overridden with Spring test properties. The default explainer is disabled. When enabled, the deterministic `FakeMatchExplainer` adds a human-readable explanation without changing the screening decision, score, or matched entry ID.
 
 ## Data and tests
 
